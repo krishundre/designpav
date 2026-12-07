@@ -1,8 +1,18 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState, useSyncExternalStore } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { Send, CheckCircle2, AlertCircle } from "lucide-react";
+import { Send, CheckCircle2, AlertCircle, X } from "lucide-react";
+import { BUDGETS, SERVICES_PARAM, parseServicesParam } from "@/lib/services";
+
+/* The Service Builder links here with ?services=A,B. Read it without an effect. */
+function subscribeToUrl(onChange: () => void) {
+  window.addEventListener("popstate", onChange);
+  return () => window.removeEventListener("popstate", onChange);
+}
+const getServicesParam = () =>
+  new URLSearchParams(window.location.search).get(SERVICES_PARAM) ?? "";
+const getServerServicesParam = () => "";
 
 export default function ContactForm() {
   const [formData, setFormData] = useState({
@@ -10,12 +20,27 @@ export default function ContactForm() {
     email: "",
     budget: "$5k - $10k",
     message: "",
+    website: "", // honeypot, hidden from real visitors
   });
+
+  const servicesParam = useSyncExternalStore(subscribeToUrl, getServicesParam, getServerServicesParam);
+  const [removedServices, setRemovedServices] = useState<string[]>([]);
+  const services = parseServicesParam(servicesParam).filter((s) => !removedServices.includes(s));
+
+  /* Arriving via /#contact (e.g. from the Service Builder): the browser jumps
+     before the sections above finish laying out, so re-align once they settle. */
+  useEffect(() => {
+    if (window.location.hash !== "#contact") return;
+    const timer = window.setTimeout(() => {
+      document.getElementById("contact")?.scrollIntoView({ block: "start" });
+    }, 700);
+    return () => window.clearTimeout(timer);
+  }, []);
 
   const [status, setStatus] = useState<"idle" | "submitting" | "success" | "error">("idle");
   const [errorMessage, setErrorMessage] = useState("");
 
-  const budgets = ["<$5k", "$5k - $10k", "$10k - $25k", "$25k+"];
+  const budgets = BUDGETS;
 
   const handleInputChange = (
     e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>
@@ -40,17 +65,32 @@ export default function ContactForm() {
     setErrorMessage("");
 
     try {
-      // Mock API call
-      await new Promise((resolve) => setTimeout(resolve, 1500));
+      const res = await fetch("/api/contact", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ ...formData, services }),
+      });
+      if (!res.ok) {
+        const data = (await res.json().catch(() => null)) as { error?: string } | null;
+        throw new Error(data?.error || "Something went wrong. Please try again.");
+      }
       setStatus("success");
       setFormData({
         name: "",
         email: "",
         budget: "$5k - $10k",
         message: "",
+        website: "",
       });
-    } catch {
-      setErrorMessage("Something went wrong. Please try again.");
+      // The builder selection has been sent; drop it from the form and the URL.
+      setRemovedServices(parseServicesParam(servicesParam));
+      const url = new URL(window.location.href);
+      url.searchParams.delete(SERVICES_PARAM);
+      window.history.replaceState(window.history.state, "", url);
+    } catch (err) {
+      setErrorMessage(
+        err instanceof Error ? err.message : "Something went wrong. Please try again."
+      );
       setStatus("error");
     }
   };
@@ -131,11 +171,52 @@ export default function ContactForm() {
                   >
                     {/* Error Alerts */}
                     {status === "error" && (
-                      <div className="flex items-center gap-2 px-4 py-3 rounded-lg border border-red-500/20 bg-red-500/10 text-red-400 text-xs">
+                      <div role="alert" className="flex items-center gap-2 px-4 py-3 rounded-lg border border-red-500/20 bg-red-500/10 text-red-400 text-xs">
                         <AlertCircle size={16} />
                         <span>{errorMessage}</span>
                       </div>
                     )}
+
+                    {/* Services picked in the Service Builder */}
+                    {services.length > 0 && (
+                      <div className="flex flex-col gap-2">
+                        <span className="text-xs font-semibold text-zinc-400 uppercase tracking-wider">
+                          Your Project Stack
+                        </span>
+                        <ul className="flex flex-wrap gap-2" aria-label="Selected services">
+                          {services.map((service) => (
+                            <li
+                              key={service}
+                              className="inline-flex items-center gap-1.5 pl-3 pr-1.5 py-1 rounded-full border border-[#6D5EF8]/30 bg-[#6D5EF8]/10 text-xs text-white"
+                            >
+                              {service}
+                              <button
+                                type="button"
+                                onClick={() => setRemovedServices((prev) => [...prev, service])}
+                                aria-label={`Remove ${service}`}
+                                className="p-0.5 rounded-full text-zinc-400 hover:text-white hover:bg-white/10 transition-colors"
+                              >
+                                <X size={12} />
+                              </button>
+                            </li>
+                          ))}
+                        </ul>
+                      </div>
+                    )}
+
+                    {/* Honeypot: hidden from people, tempting to bots */}
+                    <div aria-hidden="true" className="absolute -left-[9999px] w-px h-px overflow-hidden">
+                      <label htmlFor="website-input">Website</label>
+                      <input
+                        id="website-input"
+                        type="text"
+                        name="website"
+                        tabIndex={-1}
+                        autoComplete="off"
+                        value={formData.website}
+                        onChange={handleInputChange}
+                      />
+                    </div>
 
                     {/* Name input */}
                     <div className="flex flex-col gap-1.5">
@@ -147,6 +228,7 @@ export default function ContactForm() {
                         type="text"
                         name="name"
                         required
+                        maxLength={100}
                         value={formData.name}
                         onChange={handleInputChange}
                         placeholder="John Doe"
@@ -164,6 +246,7 @@ export default function ContactForm() {
                         type="email"
                         name="email"
                         required
+                        maxLength={254}
                         value={formData.email}
                         onChange={handleInputChange}
                         placeholder="john@example.com"
@@ -206,6 +289,7 @@ export default function ContactForm() {
                         id="message-input"
                         name="message"
                         required
+                        maxLength={5000}
                         rows={4}
                         value={formData.message}
                         onChange={handleInputChange}

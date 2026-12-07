@@ -26,10 +26,12 @@ export default function Navbar() {
     { name: "Services", href: "#services" },
     { name: "Work", href: "#work" },
     { name: "Process", href: "#process" },
+    { name: "Builder", href: "/burger-builder" },
     { name: "Contact", href: "#contact" },
   ];
 
   const handleScrollTo = (e: React.MouseEvent<HTMLAnchorElement>, targetId: string) => {
+    if (!targetId.startsWith("#")) return; // real page link: let the browser navigate
     e.preventDefault();
     setIsOpen(false);
     const element = document.querySelector(targetId);

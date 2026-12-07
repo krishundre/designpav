@@ -3,26 +3,12 @@
 import { useState, useCallback } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import Image from "next/image";
+import Link from "next/link";
+import { serviceCategories, SERVICES_PARAM } from "@/lib/services";
 import "./meal-builder.css";
 
-/* ── Service Data (mapped as burger layers) ───────────────────────── */
-
-const serviceCategories: Record<string, string[]> = {
-  Foundation: ["Brand Identity", "Logo Design", "Style Guide", "Color Palette"],
-  Design: ["UI/UX Design", "Landing Pages", "Web Design", "Mobile Design"],
-  Development: [
-    "Website Dev",
-    "Web App Dev",
-    "E-commerce",
-    "CMS Integration",
-  ],
-  Extras: [
-    "SEO Optimization",
-    "Analytics Setup",
-    "Hosting & Deployment",
-    "Maintenance",
-  ],
-};
+/* Services come from @/lib/services so the contact API can validate them. */
+const categoryItems: Record<string, readonly string[]> = serviceCategories;
 
 /* Real AI Generated ingredient images mapping */
 const itemImages: Record<string, string> = {
@@ -76,9 +62,9 @@ const LAYER_ORDER = [
 ];
 
 function layerClass(item: string): string {
-  if (serviceCategories.Foundation.includes(item)) return "layer-foundation";
-  if (serviceCategories.Design.includes(item)) return "layer-design";
-  if (serviceCategories.Development.includes(item)) return "layer-dev";
+  if (categoryItems.Foundation.includes(item)) return "layer-foundation";
+  if (categoryItems.Design.includes(item)) return "layer-design";
+  if (categoryItems.Development.includes(item)) return "layer-dev";
   return "layer-extras";
 }
 
@@ -121,6 +107,10 @@ export default function MealBuilder() {
   }, []);
 
   const allSelected = Object.values(selected).flat();
+  /* Full page load (not <Link>) so the contact form reads the fresh query string. */
+  const quoteHref = `/?${SERVICES_PARAM}=${encodeURIComponent(
+    LAYER_ORDER.filter((s) => allSelected.includes(s)).join(",")
+  )}#contact`;
 
   return (
     <div className="mb-container">
@@ -131,6 +121,9 @@ export default function MealBuilder() {
         animate={{ opacity: 1, x: 0 }}
         transition={{ duration: 0.5 }}
       >
+        <Link href="/" className="mb-back-link">
+          ← Back to DesignPav
+        </Link>
         <h1 className="mb-title">
           <span className="mb-title-icon">🍔</span>
           Service Builder
@@ -141,7 +134,7 @@ export default function MealBuilder() {
 
         {/* Builder categories */}
         <div className="mb-categories">
-          {Object.entries(serviceCategories).map(
+          {Object.entries(categoryItems).map(
             ([category, options]) => {
               const isOpen = openCategories.has(category);
               const selectedCount = (selected[category] ?? []).length;
@@ -294,6 +287,24 @@ export default function MealBuilder() {
         {/* Visual burger preview */}
         <div className="mb-visual">
           <BurgerPreview selected={selected} />
+        </div>
+
+        {/* Hand the stack to the contact form */}
+        <div className="mb-cta-row">
+          <span className="mb-cta-count">
+            {allSelected.length === 0
+              ? "No services selected yet"
+              : `${allSelected.length} service${allSelected.length === 1 ? "" : "s"} in your stack`}
+          </span>
+          {allSelected.length > 0 ? (
+            <a href={quoteHref} className="mb-cta">
+              Get a quote for this stack →
+            </a>
+          ) : (
+            <span className="mb-cta mb-cta--disabled" aria-disabled="true">
+              Get a quote for this stack →
+            </span>
+          )}
         </div>
       </motion.div>
     </div>

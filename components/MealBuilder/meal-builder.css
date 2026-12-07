@@ -483,3 +483,56 @@
     padding: 5px 11px;
   }
 }
+
+/* ── Navigation & quote CTA ──────────────────────────────────────── */
+.mb-back-link {
+  display: inline-block;
+  margin-bottom: 16px;
+  font-size: 0.8rem;
+  color: #a1a1aa;
+  text-decoration: none;
+  transition: color 0.2s;
+}
+
+.mb-back-link:hover,
+.mb-back-link:focus-visible {
+  color: #fff;
+}
+
+.mb-cta-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 20px;
+}
+
+.mb-cta-count {
+  font-size: 0.85rem;
+  color: #a1a1aa;
+}
+
+.mb-cta {
+  display: inline-flex;
+  align-items: center;
+  padding: 12px 22px;
+  border-radius: 12px;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: #fff;
+  text-decoration: none;
+  background: linear-gradient(90deg, #6d5ef8, #8a7cff);
+  transition: box-shadow 0.2s, opacity 0.2s;
+}
+
+.mb-cta:hover,
+.mb-cta:focus-visible {
+  box-shadow: 0 0 25px rgba(109, 94, 248, 0.4);
+}
+
+.mb-cta--disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+  box-shadow: none !important;
+}
