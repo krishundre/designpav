@@ -3,8 +3,6 @@
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Send, CheckCircle2, AlertCircle } from "lucide-react";
-import AnimatedButton from "./AnimatedButton";
-import ShinyText from "./reactbits/ShinyText";
 
 export default function ContactForm() {
   const [formData, setFormData] = useState({

@@ -2,11 +2,10 @@
 
 import Image from "next/image";
 import { motion, useReducedMotion, type Variants } from "framer-motion";
-import { Mail, ArrowRight, Compass } from "lucide-react";
+import { ArrowRight, Compass } from "lucide-react";
 import Badge from "./Badge";
 import Glow from "./Glow";
 import AnimatedButton from "./AnimatedButton";
-import BlurText from "./reactbits/BlurText";
 
 /* ── Animation variants ─────────────────────────────────────────── */
 const containerVariants = {
