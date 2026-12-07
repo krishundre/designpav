@@ -1,0 +1,485 @@
+/* ── Meal Builder Styles ─────────────────────────────────────────── */
+/* Dark premium aesthetic matching DesignPav                         */
+
+/* ── Layout ──────────────────────────────────────────────────────── */
+
+.mb-container {
+  display: grid;
+  grid-template-columns: minmax(300px, 420px) 1fr;
+  gap: 28px;
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 30px;
+  min-height: 100vh;
+}
+
+/* ── Panels ──────────────────────────────────────────────────────── */
+
+.mb-panel,
+.mb-preview-card {
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 20px;
+  padding: 28px;
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+}
+
+.mb-panel {
+  position: sticky;
+  top: 30px;
+  align-self: start;
+  max-height: calc(100vh - 60px);
+  overflow-y: auto;
+}
+
+.mb-panel::-webkit-scrollbar {
+  width: 4px;
+}
+.mb-panel::-webkit-scrollbar-thumb {
+  background: rgba(109, 94, 248, 0.3);
+  border-radius: 2px;
+}
+
+/* ── Title ───────────────────────────────────────────────────────── */
+
+.mb-title {
+  font-size: 1.8rem;
+  font-weight: 700;
+  color: #fff;
+  margin-bottom: 6px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  letter-spacing: -0.02em;
+}
+
+.mb-title-icon {
+  font-size: 2rem;
+}
+
+.mb-subtitle {
+  font-size: 0.9rem;
+  color: rgba(255, 255, 255, 0.4);
+  margin-bottom: 24px;
+  line-height: 1.5;
+}
+
+/* ── Categories ──────────────────────────────────────────────────── */
+
+.mb-categories {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.mb-category {
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  border-radius: 14px;
+  overflow: hidden;
+  transition: border-color 0.2s ease;
+}
+
+.mb-category:hover {
+  border-color: rgba(109, 94, 248, 0.25);
+}
+
+.mb-category-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  padding: 14px 16px;
+  border: none;
+  background: rgba(255, 255, 255, 0.03);
+  color: #fff;
+  cursor: pointer;
+  font-size: 0.95rem;
+  font-weight: 600;
+  font-family: inherit;
+  transition: background 0.2s ease;
+}
+
+.mb-category-header:hover {
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.mb-category-header.open {
+  background: rgba(109, 94, 248, 0.08);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.mb-category-label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.mb-category-icon {
+  font-size: 1.15rem;
+}
+
+.mb-category-text {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1px;
+}
+
+.mb-category-name {
+  font-size: 0.95rem;
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.mb-category-hint {
+  font-size: 0.7rem;
+  color: rgba(255, 255, 255, 0.3);
+  font-weight: 400;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.mb-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 22px;
+  height: 22px;
+  padding: 0 6px;
+  border-radius: 11px;
+  background: linear-gradient(135deg, #6D5EF8, #8A7CFF);
+  color: #fff;
+  font-size: 0.72rem;
+  font-weight: 700;
+}
+
+.mb-chevron {
+  font-size: 0.85rem;
+  transition: transform 0.25s ease;
+  color: rgba(255, 255, 255, 0.4);
+}
+
+.mb-chevron.open {
+  transform: rotate(90deg);
+  color: #8A7CFF;
+}
+
+/* ── Options ─────────────────────────────────────────────────────── */
+
+.mb-options {
+  overflow: hidden;
+}
+
+.mb-option {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 16px 10px 20px;
+  cursor: pointer;
+  font-size: 0.9rem;
+  color: rgba(255, 255, 255, 0.7);
+  transition: all 0.18s ease;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.03);
+}
+
+.mb-option:last-child {
+  border-bottom: none;
+}
+
+.mb-option:hover {
+  background: rgba(255, 255, 255, 0.04);
+  color: #fff;
+}
+
+.mb-option.checked {
+  color: #fff;
+  background: rgba(109, 94, 248, 0.08);
+}
+
+.mb-option input[type="checkbox"] {
+  display: none;
+}
+
+.mb-option-img {
+  width: 28px;
+  height: 28px;
+  object-fit: contain;
+  filter: drop-shadow(0 2px 4px rgba(0,0,0,0.5));
+}
+
+.mb-check-mark {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  border-radius: 6px;
+  border: 2px solid rgba(255, 255, 255, 0.15);
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: #fff;
+  flex-shrink: 0;
+  transition: all 0.2s ease;
+}
+
+.mb-option.checked .mb-check-mark {
+  background: linear-gradient(135deg, #6D5EF8, #8A7CFF);
+  border-color: transparent;
+  box-shadow: 0 2px 8px rgba(109, 94, 248, 0.4);
+}
+
+/* ── Preview card ────────────────────────────────────────────────── */
+
+.mb-preview-title {
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: #fff;
+  margin-bottom: 18px;
+  letter-spacing: -0.01em;
+}
+
+/* ── Tags ─────────────────────────────────────────────────────────── */
+
+.mb-tags-area {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  min-height: 40px;
+  margin-bottom: 24px;
+}
+
+.mb-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 14px;
+  border-radius: 22px;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: #fff;
+  background: linear-gradient(135deg, rgba(109, 94, 248, 0.6), rgba(138, 124, 255, 0.4));
+  border: 1px solid rgba(109, 94, 248, 0.3);
+  backdrop-filter: blur(6px);
+}
+
+.mb-tag-img {
+  width: 18px;
+  height: 18px;
+  object-fit: contain;
+}
+
+.mb-tag--foundation {
+  background: linear-gradient(135deg, rgba(76, 175, 80, 0.5), rgba(102, 187, 106, 0.35));
+  border-color: rgba(76, 175, 80, 0.3);
+}
+
+.mb-tag--design {
+  background: linear-gradient(135deg, rgba(255, 213, 79, 0.5), rgba(255, 193, 7, 0.35));
+  border-color: rgba(255, 213, 79, 0.3);
+  color: #fff;
+}
+
+.mb-tag--development {
+  background: linear-gradient(135deg, rgba(109, 94, 248, 0.6), rgba(138, 124, 255, 0.4));
+  border-color: rgba(109, 94, 248, 0.3);
+}
+
+.mb-tag--extras {
+  background: linear-gradient(135deg, rgba(255, 152, 0, 0.5), rgba(255, 183, 77, 0.35));
+  border-color: rgba(255, 152, 0, 0.3);
+}
+
+.mb-tag-remove {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  border: none;
+  background: rgba(255, 255, 255, 0.15);
+  color: #fff;
+  font-size: 0.85rem;
+  cursor: pointer;
+  transition: background 0.15s ease;
+  line-height: 1;
+  font-family: inherit;
+}
+
+.mb-tag-remove:hover {
+  background: rgba(255, 80, 80, 0.6);
+}
+
+.mb-empty-hint {
+  color: rgba(255, 255, 255, 0.3);
+  font-size: 0.9rem;
+  text-align: center;
+  padding: 18px 0;
+  font-style: italic;
+}
+
+/* ── Visual preview area ─────────────────────────────────────────── */
+
+.mb-visual {
+  border: 2px dashed rgba(255, 255, 255, 0.08);
+  border-radius: 20px;
+  padding: 30px;
+  min-height: 480px;
+  background: radial-gradient(circle at center, rgba(109, 94, 248, 0.08) 0%, transparent 70%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* ── Burger Stack with Images ────────────────────────────────────── */
+
+.burger-stack {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 320px;
+  max-width: 100%;
+}
+
+.bun-graphic {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+}
+
+.bun-img {
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+  filter: drop-shadow(0 10px 20px rgba(0, 0, 0, 0.6));
+}
+
+.bun-label {
+  position: absolute;
+  font-size: 0.8rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  color: #ffffff;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.9), 0 0 10px rgba(109, 94, 248, 0.8);
+  background: rgba(15, 15, 15, 0.7);
+  padding: 4px 14px;
+  border-radius: 20px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  backdrop-filter: blur(6px);
+}
+
+.bun-label-top {
+  top: 35%;
+}
+
+.bun-label-bottom {
+  bottom: 25%;
+}
+
+.burger-layer-graphic {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  margin-top: -30px; /* Overlap effect for realistic burger look */
+}
+
+.layer-img {
+  width: 100%;
+  height: auto;
+  max-height: 80px;
+  object-fit: contain;
+  filter: drop-shadow(0 6px 12px rgba(0, 0, 0, 0.7));
+}
+
+.layer-badge-text {
+  position: absolute;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: #fff;
+  background: rgba(5, 5, 5, 0.85);
+  padding: 3px 12px;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.6);
+  backdrop-filter: blur(8px);
+  pointer-events: none;
+  white-space: nowrap;
+}
+
+.layer-foundation .layer-badge-text {
+  border-color: rgba(76, 175, 80, 0.5);
+  color: #a5d6a7;
+}
+
+.layer-dev .layer-badge-text {
+  border-color: rgba(109, 94, 248, 0.6);
+  color: #c7d2fe;
+}
+
+.layer-design .layer-badge-text {
+  border-color: rgba(255, 213, 79, 0.6);
+  color: #ffe082;
+}
+
+.layer-extras .layer-badge-text {
+  border-color: rgba(255, 152, 0, 0.6);
+  color: #ffcc80;
+}
+
+.burger-empty {
+  padding: 40px 16px;
+  text-align: center;
+  color: rgba(255, 255, 255, 0.3);
+  font-size: 0.88rem;
+  font-style: italic;
+  margin-top: -15px;
+  margin-bottom: -15px;
+}
+
+/* ── Responsive ──────────────────────────────────────────────────── */
+
+@media (max-width: 768px) {
+  .mb-container {
+    grid-template-columns: 1fr;
+    gap: 20px;
+    padding: 16px;
+  }
+
+  .mb-panel {
+    position: static;
+    max-height: none;
+  }
+
+  .mb-panel,
+  .mb-preview-card {
+    padding: 20px;
+  }
+
+  .mb-title {
+    font-size: 1.5rem;
+  }
+
+  .mb-preview-title {
+    font-size: 1.2rem;
+  }
+
+  .mb-visual {
+    min-height: auto;
+    padding: 18px;
+  }
+
+  .burger-stack {
+    width: 260px;
+  }
+
+  .mb-tag {
+    font-size: 0.78rem;
+    padding: 5px 11px;
+  }
+}
