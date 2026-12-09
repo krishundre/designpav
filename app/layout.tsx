@@ -9,49 +9,50 @@ const inter = Inter({
   weight: ["300", "400", "500", "600", "700"],
 });
 
+const SITE_URL = "https://designpav.in";
+const TITLE = "DesignPav | Premium Websites & Web Apps";
+const DESCRIPTION =
+  "DesignPav is a creative studio crafting bespoke websites, scalable web applications, and digital brand assets for forward-thinking brands.";
+
 export const metadata: Metadata = {
-  title: "DesignPav | Coming Soon",
-  description:
-    "DesignPav is launching soon. We design and develop premium websites, web applications, and digital experiences.",
+  metadataBase: new URL(SITE_URL),
+  title: {
+    default: TITLE,
+    template: "%s | DesignPav",
+  },
+  description: DESCRIPTION,
   keywords: [
     "DesignPav",
     "web design",
     "web development",
+    "web applications",
+    "UI/UX design",
+    "brand identity",
     "digital agency",
-    "coming soon",
-    "premium websites",
+    "creative studio",
   ],
-  authors: [{ name: "DesignPav", url: "https://designpav.in" }],
+  authors: [{ name: "DesignPav", url: SITE_URL }],
   creator: "DesignPav",
   publisher: "DesignPav",
+  alternates: { canonical: "/" },
   robots: {
     index: true,
     follow: true,
     googleBot: { index: true, follow: true },
   },
+  /* Share images come from app/opengraph-image.tsx. */
   openGraph: {
     type: "website",
     locale: "en_US",
-    url: "https://designpav.in",
+    url: SITE_URL,
     siteName: "DesignPav",
-    title: "DesignPav | Coming Soon",
-    description:
-      "DesignPav is launching soon. We design and develop premium websites, web applications, and digital experiences.",
-    images: [
-      {
-        url: "/logo.png",
-        width: 1920,
-        height: 1080,
-        alt: "DesignPav – Creative Digital Studio",
-      },
-    ],
+    title: TITLE,
+    description: DESCRIPTION,
   },
   twitter: {
     card: "summary_large_image",
-    title: "DesignPav | Coming Soon",
-    description:
-      "DesignPav is launching soon. We design and develop premium websites, web applications, and digital experiences.",
-    images: ["/logo.png"],
+    title: TITLE,
+    description: DESCRIPTION,
     creator: "@designpav",
   },
   icons: {
@@ -61,7 +62,6 @@ export const metadata: Metadata = {
     ],
     apple: "/logo.png",
   },
-  metadataBase: new URL("https://designpav.in"),
 };
 
 export default function RootLayout({
