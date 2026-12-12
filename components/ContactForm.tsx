@@ -3,6 +3,7 @@
 import { useEffect, useState, useSyncExternalStore } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Send, CheckCircle2, AlertCircle, X } from "lucide-react";
+import { track } from "@vercel/analytics";
 import { BUDGETS, SERVICES_PARAM, parseServicesParam } from "@/lib/services";
 
 /* The Service Builder links here with ?services=A,B. Read it without an effect. */
@@ -75,6 +76,12 @@ export default function ContactForm() {
         throw new Error(data?.error || "Something went wrong. Please try again.");
       }
       setStatus("success");
+      // No personal data: only the budget band and what was picked.
+      track("Enquiry Sent", {
+        budget: formData.budget,
+        services: services.length,
+        fromBuilder: services.length > 0,
+      });
       setFormData({
         name: "",
         email: "",

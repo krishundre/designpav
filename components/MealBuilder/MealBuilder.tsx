@@ -4,6 +4,7 @@ import { useState, useCallback } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import Image from "next/image";
 import Link from "next/link";
+import { track } from "@vercel/analytics";
 import { serviceCategories, SERVICES_PARAM } from "@/lib/services";
 import "./meal-builder.css";
 
@@ -306,7 +307,11 @@ export default function MealBuilder() {
               : `${allSelected.length} service${allSelected.length === 1 ? "" : "s"} in your stack`}
           </span>
           {allSelected.length > 0 ? (
-            <a href={quoteHref} className="mb-cta">
+            <a
+              href={quoteHref}
+              className="mb-cta"
+              onClick={() => track("Quote Requested", { services: allSelected.length })}
+            >
               Get a quote for this stack →
             </a>
           ) : (

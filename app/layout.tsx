@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import { Inter } from "next/font/google";
 import "./globals.css";
+import { Analytics } from "@vercel/analytics/next";
+import { SpeedInsights } from "@vercel/speed-insights/next";
 import MotionProvider from "@/components/MotionProvider";
 
 const inter = Inter({
@@ -77,6 +79,9 @@ export default function RootLayout({
           Skip to content
         </a>
         <MotionProvider>{children}</MotionProvider>
+        {/* Cookieless page views and real-user Core Web Vitals (production only) */}
+        <Analytics />
+        <SpeedInsights />
       </body>
     </html>
   );
