@@ -7,9 +7,26 @@ import Process from "@/components/Process";
 import ContactForm from "@/components/ContactForm";
 import Footer from "@/components/Footer";
 
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "ProfessionalService",
+  name: "DesignPav",
+  url: "https://www.designpav.in",
+  logo: "https://www.designpav.in/DesignPavLogo-02.svg",
+  email: "chef@designpav.in",
+  description:
+    "DesignPav is a creative studio crafting bespoke websites, scalable web applications, and digital brand assets for forward-thinking brands.",
+  founder: { "@type": "Person", name: "Krish Undre", url: "https://krishundre.vercel.app/" },
+  knowsAbout: ["Web design", "Web development", "Next.js", "Brand identity", "UI/UX design", "SaaS product design"],
+};
+
 export default function Home() {
   return (
     <main className="relative flex flex-col min-h-screen">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+      />
       {/* Dynamic noise and animated background */}
       <div className="noise-overlay" aria-hidden="true" />
       <Background />

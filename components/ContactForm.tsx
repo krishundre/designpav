@@ -18,7 +18,7 @@ export default function ContactForm() {
   const [formData, setFormData] = useState({
     name: "",
     email: "",
-    budget: "$5k - $10k",
+    budget: "₹50k - ₹1L",
     message: "",
     website: "", // honeypot, hidden from real visitors
   });
@@ -78,7 +78,7 @@ export default function ContactForm() {
       setFormData({
         name: "",
         email: "",
-        budget: "$5k - $10k",
+        budget: "₹50k - ₹1L",
         message: "",
         website: "",
       });
