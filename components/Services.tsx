@@ -58,7 +58,7 @@ export default function Services() {
       <div className="max-w-6xl mx-auto relative z-10">
         {/* Header */}
         <div className="text-center max-w-2xl mx-auto mb-16 flex flex-col items-center gap-4">
-          <span className="text-xs font-semibold uppercase tracking-widest text-[#6D5EF8] px-3 py-1 rounded-full bg-[#6D5EF8]/10 border border-[#6D5EF8]/20">
+          <span className="text-xs font-semibold uppercase tracking-widest text-[#8A7CFF] px-3 py-1 rounded-full bg-[#6D5EF8]/10 border border-[#6D5EF8]/20">
             What We Do
           </span>
           <h2 className="text-3xl sm:text-4xl font-bold tracking-tight text-white mt-2">

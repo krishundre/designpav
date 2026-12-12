@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Inter } from "next/font/google";
 import "./globals.css";
+import MotionProvider from "@/components/MotionProvider";
 
 const inter = Inter({
   subsets: ["latin"],
@@ -60,7 +61,6 @@ export const metadata: Metadata = {
       { url: "/favicon.ico" },
       { url: "/logo.svg", type: "image/svg+xml" },
     ],
-    apple: "/logo.png",
   },
 };
 
@@ -79,7 +79,7 @@ export default function RootLayout({
         >
           Skip to content
         </a>
-        {children}
+        <MotionProvider>{children}</MotionProvider>
       </body>
     </html>
   );

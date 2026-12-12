@@ -40,7 +40,7 @@ export default function Work() {
         {/* Header */}
         <div className="flex flex-col md:flex-row md:items-end justify-between mb-16 gap-4">
           <div className="flex flex-col gap-4 max-w-lg">
-            <span className="self-start text-xs font-semibold uppercase tracking-widest text-[#6D5EF8] px-3 py-1 rounded-full bg-[#6D5EF8]/10 border border-[#6D5EF8]/20">
+            <span className="self-start text-xs font-semibold uppercase tracking-widest text-[#8A7CFF] px-3 py-1 rounded-full bg-[#6D5EF8]/10 border border-[#6D5EF8]/20">
               Our Work
             </span>
             <h2 className="text-3xl sm:text-4xl font-bold tracking-tight text-white mt-2">
@@ -80,7 +80,7 @@ export default function Work() {
                           src={project.image}
                           alt={project.title}
                           fill
-                          sizes="(max-width: 1024px) 100vw, 60vw"
+                          sizes="(max-width: 1024px) 100vw, 600px"
                           className="object-cover transition-transform duration-700 ease-out group-hover:scale-105"
                           priority={index === 0}
                         />

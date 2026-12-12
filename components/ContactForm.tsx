@@ -111,7 +111,7 @@ export default function ContactForm() {
           {/* Left panel: Info */}
           <div className="lg:col-span-2 flex flex-col gap-6 justify-between">
             <div className="flex flex-col gap-4">
-              <span className="self-start text-xs font-semibold uppercase tracking-widest text-[#6D5EF8] px-3 py-1 rounded-full bg-[#6D5EF8]/10 border border-[#6D5EF8]/20">
+              <span className="self-start text-xs font-semibold uppercase tracking-widest text-[#8A7CFF] px-3 py-1 rounded-full bg-[#6D5EF8]/10 border border-[#6D5EF8]/20">
                 Contact Us
               </span>
               <h2 className="text-3xl sm:text-4xl font-bold tracking-tight text-white mt-2">
@@ -123,14 +123,14 @@ export default function ContactForm() {
             </div>
 
             <div className="flex flex-col gap-3 border-t border-white/5 pt-6 mt-6 lg:mt-0">
-              <span className="text-xs text-zinc-500 uppercase tracking-wider font-semibold">Direct Contact</span>
+              <span className="text-xs text-zinc-400 uppercase tracking-wider font-semibold">Direct Contact</span>
               <a
                 href="mailto:chef@designpav.in"
                 className="text-lg font-bold text-white hover:text-[#6D5EF8] transition-colors"
               >
                 chef@designpav.in
               </a>
-              <span className="text-xs text-zinc-600">Response time: &lt; 24 Hours</span>
+              <span className="text-xs text-zinc-400">Response time: &lt; 24 Hours</span>
             </div>
           </div>
 
@@ -221,7 +221,7 @@ export default function ContactForm() {
                     {/* Name input */}
                     <div className="flex flex-col gap-1.5">
                       <label htmlFor="name-input" className="text-xs font-semibold text-zinc-400 uppercase tracking-wider">
-                        Full Name <span className="text-[#6D5EF8]">*</span>
+                        Full Name <span className="text-[#8A7CFF]" aria-hidden="true">*</span>
                       </label>
                       <input
                         id="name-input"
@@ -232,14 +232,14 @@ export default function ContactForm() {
                         value={formData.name}
                         onChange={handleInputChange}
                         placeholder="John Doe"
-                        className="px-4 py-3 rounded-xl border border-white/10 bg-white/5 text-sm text-white placeholder-zinc-600 focus:outline-none focus:border-[#6D5EF8] focus:bg-zinc-900/50 transition-all duration-200"
+                        className="px-4 py-3 rounded-xl border border-white/10 bg-white/5 text-sm text-white placeholder-zinc-500 focus:outline-none focus:border-[#6D5EF8] focus:bg-zinc-900/50 transition-all duration-200"
                       />
                     </div>
 
                     {/* Email input */}
                     <div className="flex flex-col gap-1.5">
                       <label htmlFor="email-input" className="text-xs font-semibold text-zinc-400 uppercase tracking-wider">
-                        Email Address <span className="text-[#6D5EF8]">*</span>
+                        Email Address <span className="text-[#8A7CFF]" aria-hidden="true">*</span>
                       </label>
                       <input
                         id="email-input"
@@ -250,7 +250,7 @@ export default function ContactForm() {
                         value={formData.email}
                         onChange={handleInputChange}
                         placeholder="john@example.com"
-                        className="px-4 py-3 rounded-xl border border-white/10 bg-white/5 text-sm text-white placeholder-zinc-600 focus:outline-none focus:border-[#6D5EF8] focus:bg-zinc-900/50 transition-all duration-200"
+                        className="px-4 py-3 rounded-xl border border-white/10 bg-white/5 text-sm text-white placeholder-zinc-500 focus:outline-none focus:border-[#6D5EF8] focus:bg-zinc-900/50 transition-all duration-200"
                       />
                     </div>
 
@@ -283,7 +283,7 @@ export default function ContactForm() {
                     {/* Message input */}
                     <div className="flex flex-col gap-1.5">
                       <label htmlFor="message-input" className="text-xs font-semibold text-zinc-400 uppercase tracking-wider">
-                        Project Details <span className="text-[#6D5EF8]">*</span>
+                        Project Details <span className="text-[#8A7CFF]" aria-hidden="true">*</span>
                       </label>
                       <textarea
                         id="message-input"
@@ -294,7 +294,7 @@ export default function ContactForm() {
                         value={formData.message}
                         onChange={handleInputChange}
                         placeholder="Tell us about your project, goals, and visual ideas..."
-                        className="px-4 py-3 rounded-xl border border-white/10 bg-white/5 text-sm text-white placeholder-zinc-600 focus:outline-none focus:border-[#6D5EF8] focus:bg-zinc-900/50 transition-all duration-200 resize-none"
+                        className="px-4 py-3 rounded-xl border border-white/10 bg-white/5 text-sm text-white placeholder-zinc-500 focus:outline-none focus:border-[#6D5EF8] focus:bg-zinc-900/50 transition-all duration-200 resize-none"
                       />
                     </div>
 

@@ -46,7 +46,7 @@ export default function Hero() {
     e.preventDefault();
     const element = document.querySelector(targetId);
     if (element) {
-      element.scrollIntoView({ behavior: "smooth", block: "start" });
+      element.scrollIntoView({ behavior: shouldReduce ? "auto" : "smooth", block: "start" });
     }
   };
 
@@ -107,7 +107,8 @@ export default function Hero() {
               src="/logo.png"
               alt="DesignPav Logo"
               width={140}
-              height={140}
+              height={79}
+              sizes="140px"
               priority
               style={{
                 objectFit: "contain",
@@ -179,33 +180,27 @@ export default function Hero() {
           role="group"
           aria-label="Action buttons"
         >
-          <a
+          <AnimatedButton
+            id="start-project-btn"
+            variant="primary"
             href="#contact"
             onClick={(e) => handleScrollTo(e, "#contact")}
             className="w-full sm:w-auto"
+            icon={<ArrowRight size={15} aria-hidden="true" />}
           >
-            <AnimatedButton
-              id="start-project-btn"
-              variant="primary"
-              icon={<ArrowRight size={15} aria-hidden="true" />}
-            >
-              Start Project
-            </AnimatedButton>
-          </a>
+            Start Project
+          </AnimatedButton>
 
-          <a
+          <AnimatedButton
+            id="view-work-btn"
+            variant="secondary"
             href="#work"
             onClick={(e) => handleScrollTo(e, "#work")}
             className="w-full sm:w-auto"
+            icon={<Compass size={15} aria-hidden="true" />}
           >
-            <AnimatedButton
-              id="view-work-btn"
-              variant="secondary"
-              icon={<Compass size={15} aria-hidden="true" />}
-            >
-              View Work
-            </AnimatedButton>
-          </a>
+            View Work
+          </AnimatedButton>
         </motion.div>
 
         {/* ── Subtle scroll indicator ───────────────────────────────── */}

@@ -125,7 +125,7 @@ export default function MealBuilder() {
           ← Back to DesignPav
         </Link>
         <h1 className="mb-title">
-          <span className="mb-title-icon">🍔</span>
+          <span className="mb-title-icon" aria-hidden="true">🍔</span>
           Service Builder
         </h1>
         <p className="mb-subtitle">
@@ -148,9 +148,11 @@ export default function MealBuilder() {
                     }`}
                     onClick={() => toggleCategory(category)}
                     id={`cat-${category.toLowerCase()}`}
+                    aria-expanded={isOpen}
+                    aria-controls={`opts-${category.toLowerCase()}`}
                   >
                     <span className="mb-category-label">
-                      <span className="mb-category-icon">
+                      <span className="mb-category-icon" aria-hidden="true">
                         {meta.icon}
                       </span>
                       <span className="mb-category-text">
@@ -162,11 +164,15 @@ export default function MealBuilder() {
                         </span>
                       </span>
                       {selectedCount > 0 && (
-                        <span className="mb-badge">{selectedCount}</span>
+                        <span className="mb-badge">
+                          {selectedCount}
+                          <span className="sr-only"> selected</span>
+                        </span>
                       )}
                     </span>
                     <span
                       className={`mb-chevron ${isOpen ? "open" : ""}`}
+                      aria-hidden="true"
                     >
                       ▸
                     </span>
@@ -176,6 +182,9 @@ export default function MealBuilder() {
                     {isOpen && (
                       <motion.div
                         className="mb-options"
+                        id={`opts-${category.toLowerCase()}`}
+                        role="group"
+                        aria-labelledby={`cat-${category.toLowerCase()}`}
                         initial={{ height: 0, opacity: 0 }}
                         animate={{ height: "auto", opacity: 1 }}
                         exit={{ height: 0, opacity: 0 }}
@@ -201,13 +210,13 @@ export default function MealBuilder() {
                                   .toLowerCase()
                                   .replace(/[\s&/]+/g, "-")}`}
                               />
-                              <span className="mb-check-mark">
+                              <span className="mb-check-mark" aria-hidden="true">
                                 {checked ? "✓" : ""}
                               </span>
                               {imgPath && (
                                 <Image
                                   src={imgPath}
-                                  alt={opt}
+                                  alt=""
                                   width={28}
                                   height={28}
                                   className="mb-option-img"
@@ -259,7 +268,7 @@ export default function MealBuilder() {
                       {itemImages[item] && (
                         <Image
                           src={itemImages[item]}
-                          alt={item}
+                          alt=""
                           width={18}
                           height={18}
                           className="mb-tag-img"
@@ -322,7 +331,8 @@ function BurgerPreview({
   const layers = LAYER_ORDER.filter((item) => all.includes(item));
 
   return (
-    <div className="burger-stack">
+    /* Visual only: the tag list above already names every selection. */
+    <div className="burger-stack" aria-hidden="true">
       {/* Top Bun */}
       <motion.div
         className="bun-graphic bun-top-graphic"

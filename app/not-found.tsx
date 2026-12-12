@@ -27,7 +27,7 @@ export default function NotFound() {
       </Link>
 
       <div className="relative flex flex-col items-center gap-4">
-        <span className="text-xs font-semibold uppercase tracking-widest text-[#6D5EF8] px-3 py-1 rounded-full bg-[#6D5EF8]/10 border border-[#6D5EF8]/20">
+        <span className="text-xs font-semibold uppercase tracking-widest text-[#8A7CFF] px-3 py-1 rounded-full bg-[#6D5EF8]/10 border border-[#6D5EF8]/20">
           Error 404
         </span>
         <h1 className="text-4xl sm:text-5xl font-bold tracking-tight text-white">
