@@ -10,7 +10,7 @@ const inter = Inter({
   weight: ["300", "400", "500", "600", "700"],
 });
 
-const SITE_URL = "https://designpav.in";
+const SITE_URL = "https://www.designpav.in";
 const TITLE = "DesignPav | Premium Websites & Web Apps";
 const DESCRIPTION =
   "DesignPav is a creative studio crafting bespoke websites, scalable web applications, and digital brand assets for forward-thinking brands.";
