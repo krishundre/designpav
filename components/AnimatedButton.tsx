@@ -11,6 +11,9 @@ interface AnimatedButtonProps {
   children: React.ReactNode;
   icon?: React.ReactNode;
   id?: string;
+  /** Only used with `href`. */
+  onClick?: (e: React.MouseEvent<HTMLAnchorElement>) => void;
+  className?: string;
 }
 
 export default function AnimatedButton({
@@ -21,6 +24,8 @@ export default function AnimatedButton({
   children,
   icon,
   id,
+  onClick,
+  className,
 }: AnimatedButtonProps) {
   const shouldReduce = useReducedMotion();
   const [showTooltip, setShowTooltip] = useState(false);
@@ -30,6 +35,7 @@ export default function AnimatedButton({
   const baseStyles: React.CSSProperties = {
     display: "inline-flex",
     alignItems: "center",
+    justifyContent: "center",
     gap: "8px",
     padding: "12px 28px",
     borderRadius: "12px",
@@ -145,6 +151,8 @@ export default function AnimatedButton({
       <motion.a
         id={id}
         href={href}
+        onClick={onClick}
+        className={className}
         style={isPrimary ? primaryStyles : secondaryStyles}
         aria-label={String(children)}
         {...motionProps}

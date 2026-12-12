@@ -1,12 +1,10 @@
 import type { MetadataRoute } from "next";
 
+const SITE_URL = "https://designpav.in";
+
 export default function sitemap(): MetadataRoute.Sitemap {
   return [
-    {
-      url: "https://designpav.in",
-      lastModified: new Date(),
-      changeFrequency: "weekly",
-      priority: 1.0,
-    },
+    { url: SITE_URL, changeFrequency: "monthly", priority: 1 },
+    { url: `${SITE_URL}/burger-builder`, changeFrequency: "monthly", priority: 0.7 },
   ];
 }

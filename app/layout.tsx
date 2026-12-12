@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
-import { Inter, Unbounded } from "next/font/google";
+import { Inter } from "next/font/google";
 import "./globals.css";
+import MotionProvider from "@/components/MotionProvider";
 
 const inter = Inter({
   subsets: ["latin"],
@@ -9,65 +10,55 @@ const inter = Inter({
   weight: ["300", "400", "500", "600", "700"],
 });
 
-const unbounded = Unbounded({
-  subsets: ["latin"],
-  variable: "--font-unbounded",
-  display: "swap",
-  weight: ["600", "800"],
-});
+const SITE_URL = "https://designpav.in";
+const TITLE = "DesignPav | Premium Websites & Web Apps";
+const DESCRIPTION =
+  "DesignPav is a creative studio crafting bespoke websites, scalable web applications, and digital brand assets for forward-thinking brands.";
 
 export const metadata: Metadata = {
-  title: "DesignPav | Coming Soon",
-  description:
-    "DesignPav is launching soon. We design and develop premium websites, web applications, and digital experiences.",
+  metadataBase: new URL(SITE_URL),
+  title: {
+    default: TITLE,
+    template: "%s | DesignPav",
+  },
+  description: DESCRIPTION,
   keywords: [
     "DesignPav",
     "web design",
     "web development",
+    "web applications",
+    "UI/UX design",
+    "brand identity",
     "digital agency",
-    "coming soon",
-    "premium websites",
+    "creative studio",
   ],
   authors: [{ name: "Krish Undre", url: "https://krishundre.vercel.app/" }],
   creator: "Krish Undre",
   publisher: "Krish Undre",
+  alternates: { canonical: "/" },
   robots: {
     index: true,
     follow: true,
     googleBot: { index: true, follow: true },
   },
+  /* Share images come from app/opengraph-image.tsx. */
   openGraph: {
     type: "website",
     locale: "en_US",
-    url: "https://designpav.in",
+    url: SITE_URL,
     siteName: "DesignPav",
-    title: "DesignPav | Coming Soon",
-    description:
-      "DesignPav is launching soon. We design and develop premium websites, web applications, and digital experiences.",
-    images: [
-      {
-        url: "/logo.png",
-        width: 1920,
-        height: 1080,
-        alt: "DesignPav – Creative Digital Studio",
-      },
-    ],
+    title: TITLE,
+    description: DESCRIPTION,
   },
   twitter: {
     card: "summary_large_image",
-    title: "DesignPav | Coming Soon",
-    description:
-      "DesignPav is launching soon. We design and develop premium websites, web applications, and digital experiences.",
-    images: ["/logo.png"],
+    title: TITLE,
+    description: DESCRIPTION,
     creator: "@designpav",
   },
   icons: {
-    icon: [
-      { url: "/DesignPavLogo-02.svg", type: "image/svg+xml" },
-    ],
-    apple: "/logo.png",
+    icon: [{ url: "/DesignPavLogo-02.svg", type: "image/svg+xml" }],
   },
-  metadataBase: new URL("https://designpav.in"),
 };
 
 export default function RootLayout({
@@ -76,7 +67,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={`${inter.variable} ${unbounded.variable} h-full`}>
+    <html lang="en" className={`${inter.variable} h-full`}>
       <body className="min-h-full flex flex-col antialiased">
         {/* Skip to content – accessibility */}
         <a
@@ -85,7 +76,7 @@ export default function RootLayout({
         >
           Skip to content
         </a>
-        {children}
+        <MotionProvider>{children}</MotionProvider>
       </body>
     </html>
   );

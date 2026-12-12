@@ -16,6 +16,8 @@ interface ParticlesProps {
   cameraDistance?: number;
   disableRotation?: boolean;
   pixelRatio?: number;
+  /** When false, draw a single still frame instead of animating (reduced motion). */
+  animate?: boolean;
   className?: string;
 }
 
@@ -115,6 +117,7 @@ const Particles: React.FC<ParticlesProps> = ({
   cameraDistance = 20,
   disableRotation = false,
   pixelRatio = 1,
+  animate = true,
   className
 }) => {
   const containerRef = useRef<HTMLDivElement>(null);
@@ -148,7 +151,8 @@ const Particles: React.FC<ParticlesProps> = ({
       mouseRef.current = { x, y };
     };
 
-    if (moveParticlesOnHover) {
+    const trackMouse = moveParticlesOnHover && animate;
+    if (trackMouse) {
       container.addEventListener('mousemove', handleMouseMove);
     }
 
@@ -224,17 +228,30 @@ const Particles: React.FC<ParticlesProps> = ({
       renderer.render({ scene: particles, camera });
     };
 
-    animationFrameId = requestAnimationFrame(update);
+    if (animate) {
+      animationFrameId = requestAnimationFrame(update);
+    } else {
+      // Reduced motion: one still frame, redrawn only when the size changes.
+      renderer.render({ scene: particles, camera });
+      window.addEventListener('resize', renderStill);
+    }
+
+    function renderStill() {
+      renderer.render({ scene: particles, camera });
+    }
 
     return () => {
       window.removeEventListener('resize', resize);
-      if (moveParticlesOnHover) {
+      window.removeEventListener('resize', renderStill);
+      if (trackMouse) {
         container.removeEventListener('mousemove', handleMouseMove);
       }
       cancelAnimationFrame(animationFrameId);
       if (container.contains(gl.canvas)) {
         container.removeChild(gl.canvas);
       }
+      // Free the GPU context now instead of waiting for garbage collection.
+      gl.getExtension('WEBGL_lose_context')?.loseContext();
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [
@@ -248,7 +265,8 @@ const Particles: React.FC<ParticlesProps> = ({
     sizeRandomness,
     cameraDistance,
     disableRotation,
-    pixelRatio
+    pixelRatio,
+    animate
   ]);
 
   return <div ref={containerRef} className={`relative w-full h-full ${className}`} />;

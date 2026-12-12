@@ -30,7 +30,7 @@ export default function Footer() {
         {/* Copyright */}
         <p
           className="text-sm"
-          style={{ color: "#52525B" }}
+          style={{ color: "#A1A1AA" }}
         >
           © 2026 DesignPav. All Rights Reserved.
         </p>
@@ -40,7 +40,7 @@ export default function Footer() {
           href="mailto:chef@designpav.in"
           aria-label="Send email to chef@designpav.in"
           className="group inline-flex items-center gap-1.5 text-sm transition-colors duration-200"
-          style={{ color: "#71717A" }}
+          style={{ color: "#A1A1AA" }}
         >
           <Mail
             size={13}
