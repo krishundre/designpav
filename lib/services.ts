@@ -20,7 +20,7 @@ export function isKnownService(value: string): boolean {
 }
 
 /** Budget ranges offered in the contact form. */
-export const BUDGETS = ["<$5k", "$5k - $10k", "$10k - $25k", "$25k+"] as const;
+export const BUDGETS = ["<₹50k", "₹50k - ₹1L", "₹1L - ₹3L", "₹3L+"] as const;
 
 /** Query-string key the builder uses to hand its selection to the contact form. */
 export const SERVICES_PARAM = "services";

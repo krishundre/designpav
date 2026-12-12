@@ -1,5 +1,6 @@
 "use client";
 
+import { Fragment } from "react";
 import { motion, useReducedMotion } from "framer-motion";
 
 interface BlurTextProps {
@@ -62,8 +63,10 @@ export default function BlurText({
       viewport={{ once: true, margin: "-10%" }}
     >
       {items.map((item, idx) => (
+        // Real space between word spans so crawlers read "a b", not "ab"; flex drops it visually.
+        <Fragment key={idx}>
+          {idx > 0 && animateBy === "words" && " "}
         <motion.span
-          key={idx}
           variants={itemVariants}
           className="inline-block"
           style={{
@@ -73,6 +76,7 @@ export default function BlurText({
         >
           {item}
         </motion.span>
+        </Fragment>
       ))}
     </motion.span>
   );

@@ -11,7 +11,7 @@ const inter = Inter({
 });
 
 const SITE_URL = "https://www.designpav.in";
-const TITLE = "DesignPav | Premium Websites & Web Apps";
+const TITLE = "Web Design & Development Agency in India | DesignPav";
 const DESCRIPTION =
   "DesignPav is a creative studio crafting bespoke websites, scalable web applications, and digital brand assets for forward-thinking brands.";
 
