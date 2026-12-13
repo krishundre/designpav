@@ -3,34 +3,21 @@
 import Image from "next/image";
 import { motion } from "framer-motion";
 import { ArrowUpRight } from "lucide-react";
-import TiltedCard from "./reactbits/TiltedCard";
 import BlurText from "./reactbits/BlurText";
 
+/* Live client sites first; unreleased concept builds are labelled as such. */
 const projects = [
-  {
-    title: "Aether Dashboard",
-    category: "SaaS Product Design",
-    description: "A minimalist telemetry dashboard with glowing data visualizers and sleek high-fidelity analytics widgets.",
-    image: "/aether_mockup.png",
-    link: "#",
-    tags: ["UI/UX", "Next.js", "WebGL"],
-  },
-  {
-    title: "Helix Apparel",
-    category: "Luxury E-Commerce",
-    description: "An immersive digital catalog featuring streetwear items, modern micro-interactions, and flawless checkout systems.",
-    image: "/helix_mockup.png",
-    link: "#",
-    tags: ["Branding", "React", "Tailwind"],
-  },
-  {
-    title: "Zenith Web3 Hub",
-    category: "Marketing Landing Page",
-    description: "A futuristic promotional website utilizing 3D render designs and vibrant neon components for a blockchain platform.",
-    image: "/zenith_mockup.png",
-    link: "#",
-    tags: ["Creative Dev", "Framer Motion"],
-  },
+  { title: "The Kind Crew", category: "Marketing & Sustainability · UAE", description: "Platform site for a UAE marketing and sustainability collective, with separate Studio and Impact arms.", image: "/work/the-kind-crew.jpg", link: "https://www.thekindcrew.co/" },
+  { title: "The1Collective", category: "Creative Agency · Dubai", description: "Cinematic site for a senior-led creative and marketing agency working across Dubai, Doha, Cairo, Mumbai and Bangkok.", image: "/work/the-1-collective.jpg", link: "https://www.the1collective.com/" },
+  { title: "Movynn", category: "Fitness App · India", description: "Launch site for a fitness app that finds workouts, sports and wellness events near you.", image: "/work/movynn.jpg", link: "https://movynn.in/" },
+  { title: "Exstra", category: "Streetwear E-commerce", description: "Online store for a modern Indian streetwear label, with new drops for men and women.", image: "/work/exstra.jpg", link: "https://exstra.in/" },
+  { title: "DPM Flowchain", category: "Logistics · Mumbai", description: "Site for a licensed customs broker and international freight forwarder with a 34-year legacy.", image: "/work/dpm-flowchain.jpg", link: "https://dpmflowchain.in/" },
+  { title: "Boutiques of India", category: "Lifestyle Exhibitions", description: "Events site for a fashion and lifestyle exhibition brand that has run 180+ shows across India.", image: "/work/boutiques-of-india.jpg", link: "https://www.boutiquesofindia.in/" },
+  { title: "Buy Me a Chai", category: "Creator Payments", description: "A page where fans can support Indian creators with UPI in two taps.", image: "/work/buy-me-a-chai.jpg", link: "https://bmacbydp.vercel.app/" },
+  { title: "Samarth PG", category: "Accommodation · Pune", description: "Booking-focused site for premium student and professional accommodation in Karve Nagar.", image: "/work/samarth-pg.jpg", link: "https://samarth-pg.vercel.app/" },
+  { title: "The Coriander Leaf", category: "Restaurant · Pune", description: "Fine-dining site for a Kothrud restaurant, with menu and table booking.", image: "/work/the-coriander-leaf.jpg", link: "https://the-coriander-leaf-eight.vercel.app/" },
+  { title: "Orange Comedy Club", category: "Concept · Entertainment", description: "Website proposal for a Pune comedy club covering events, media and corporate shows.", image: "/work/orange-comedy-club.jpg", link: "https://orange-comedy-club.vercel.app/" },
+  { title: "Arcedo", category: "Concept · Renewable Energy", description: "Demo build for a solar EPC company, with region-specific homepages for India and the UAE.", image: "/work/arcedo.jpg", link: "https://arcedo-expansion.vercel.app/" },
 ];
 
 export default function Work() {
@@ -52,87 +39,50 @@ export default function Work() {
           </p>
         </div>
 
-        {/* Project List */}
-        <div className="flex flex-col gap-16">
-          {projects.map((project, index) => {
-            const isEven = index % 2 === 0;
-            return (
-              <motion.div
-                key={project.title}
-                initial={{ opacity: 0, y: 50 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, margin: "-10%" }}
-                transition={{ duration: 0.8, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}
-                className={`flex flex-col lg:flex-row items-center gap-10 lg:gap-16 ${
-                  isEven ? "" : "lg:flex-row-reverse"
-                }`}
+        {/* Project grid */}
+        <ul className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+          {projects.map((project, index) => (
+            <motion.li
+              key={project.title}
+              initial={{ opacity: 0, y: 30 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, margin: "-10%" }}
+              transition={{ duration: 0.6, delay: (index % 3) * 0.08, ease: [0.22, 1, 0.36, 1] }}
+            >
+              <a
+                href={project.link}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="group flex flex-col h-full overflow-hidden rounded-2xl border border-white/10 bg-zinc-950/70 hover:border-[#6D5EF8]/50 focus-visible:outline-2 focus-visible:outline-[#8A7CFF] transition-colors"
               >
-                {/* Left: Tilted Image Card */}
-                <div className="w-full lg:w-3/5">
-                  <TiltedCard maxRotate={6} scaleOnHover={1.01}>
-                    <div className="relative group overflow-hidden rounded-2xl border border-white/10 bg-zinc-950 shadow-[0_0_50px_rgba(0,0,0,0.8)]">
-                      {/* Interactive overlay hover glow */}
-                      <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent opacity-60 z-10" />
-                      <div className="absolute inset-0 bg-[#6D5EF8]/5 opacity-0 group-hover:opacity-100 transition-opacity duration-300 z-10" />
-                      
-                      <div className="relative w-full aspect-[16/10] overflow-hidden">
-                        <Image
-                          src={project.image}
-                          alt={project.title}
-                          fill
-                          sizes="(max-width: 1024px) 100vw, 600px"
-                          className="object-cover transition-transform duration-700 ease-out group-hover:scale-105"
-                          priority={index === 0}
-                        />
-                      </div>
-                    </div>
-                  </TiltedCard>
+                <div className="relative w-full aspect-[16/10] overflow-hidden border-b border-white/5">
+                  <Image
+                    src={project.image}
+                    alt={`${project.title} homepage`}
+                    fill
+                    sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 380px"
+                    className="object-cover object-top transition-transform duration-700 ease-out group-hover:scale-105"
+                  />
                 </div>
-
-                {/* Right: Project Info */}
-                <div className="w-full lg:w-2/5 flex flex-col gap-5">
-                  <div className="flex flex-col gap-1.5">
-                    <span className="text-xs font-semibold uppercase tracking-widest text-[#c1ef18]">
-                      {project.category}
-                    </span>
-                    <h3 className="text-2xl sm:text-3xl font-bold tracking-tight text-white">
-                      {project.title}
-                    </h3>
-                  </div>
-
-                  <p className="text-zinc-400 leading-relaxed text-sm sm:text-base">
-                    {project.description}
-                  </p>
-
-                  {/* Tags */}
-                  <div className="flex flex-wrap gap-2">
-                    {project.tags.map((tag) => (
-                      <span
-                        key={tag}
-                        className="text-xs px-3 py-1 rounded-full border border-white/5 bg-white/5 text-zinc-400"
-                      >
-                        {tag}
-                      </span>
-                    ))}
-                  </div>
-
-                  {/* Link Button */}
-                  <div className="pt-2">
-                    <a
-                      href={project.link}
-                      className="group inline-flex items-center gap-2 text-sm font-semibold text-white hover:text-[#6D5EF8] transition-colors"
-                    >
-                      Explore Project
-                      <span className="w-8 h-8 rounded-full border border-white/10 flex items-center justify-center group-hover:border-[#6D5EF8] group-hover:bg-[#6D5EF8]/5 transition-all">
-                        <ArrowUpRight size={14} className="group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
-                      </span>
-                    </a>
-                  </div>
+                <div className="flex flex-col gap-2 p-5 flex-1">
+                  <span className="text-xs font-semibold uppercase tracking-widest text-[#c1ef18]">
+                    {project.category}
+                  </span>
+                  <h3 className="flex items-center justify-between gap-3 text-lg font-bold tracking-tight text-white">
+                    {project.title}
+                    <ArrowUpRight
+                      size={16}
+                      aria-hidden="true"
+                      className="shrink-0 text-zinc-400 group-hover:text-white group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all"
+                    />
+                  </h3>
+                  <p className="text-sm leading-relaxed text-zinc-400">{project.description}</p>
+                  <span className="sr-only">(opens in a new tab)</span>
                 </div>
-              </motion.div>
-            );
-          })}
-        </div>
+              </a>
+            </motion.li>
+          ))}
+        </ul>
       </div>
     </section>
   );
