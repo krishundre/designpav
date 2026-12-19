@@ -1,4 +1,4 @@
-/** Services offered in the Service Builder, grouped by category. */
+/** Services we offer, grouped by category. */
 export const serviceCategories = {
   Foundation: ["Brand Identity", "Logo Design", "Style Guide", "Color Palette"],
   Design: ["UI/UX Design", "Landing Pages", "Web Design", "Mobile Design"],
@@ -22,7 +22,7 @@ export function isKnownService(value: string): boolean {
 /** Budget ranges offered in the contact form. */
 export const BUDGETS = ["<₹50k", "₹50k - ₹1L", "₹1L - ₹3L", "₹3L+"] as const;
 
-/** Query-string key the builder uses to hand its selection to the contact form. */
+/** Query-string key service pages use to pre-select services in the contact form. */
 export const SERVICES_PARAM = "services";
 
 /** Parse a `?services=` value into a de-duplicated list of known services. */

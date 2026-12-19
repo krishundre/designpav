@@ -54,7 +54,7 @@ export default function Hero() {
     <section
       id="main-content"
       aria-label="DesignPav Introduction"
-      className="relative z-10 flex-1 flex flex-col items-center justify-center px-6 py-20 min-h-screen"
+      className="relative z-10 flex-1 flex flex-col items-center justify-center px-6 py-20 min-h-screen overflow-x-clip"
     >
       <motion.div
         className="flex flex-col items-center text-center gap-8 w-full"

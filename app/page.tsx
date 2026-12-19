@@ -6,6 +6,15 @@ import Work from "@/components/Work";
 import Process from "@/components/Process";
 import ContactForm from "@/components/ContactForm";
 import Footer from "@/components/Footer";
+import { projects } from "@/lib/projects";
+
+const workCards = projects.map(({ slug, name, category, summary, image }) => ({
+  slug,
+  name,
+  category,
+  summary,
+  image,
+}));
 
 const jsonLd = {
   "@context": "https://schema.org",
@@ -43,7 +52,7 @@ export default function Home() {
         <Services />
 
         {/* Portfolio Showcase */}
-        <Work />
+        <Work projects={workCards} />
 
         {/* Step-by-Step Process */}
         <Process />

@@ -47,10 +47,10 @@ export default function NotFound() {
           Back to home
         </Link>
         <Link
-          href="/burger-builder"
+          href="/web-development"
           className="px-6 py-3 rounded-xl text-sm font-semibold text-white bg-white/5 border border-white/10 hover:bg-white/10 transition-all"
         >
-          Build your project stack
+          Web development
         </Link>
         <Link
           href="/#contact"
