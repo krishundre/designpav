@@ -6,7 +6,7 @@ import { Send, CheckCircle2, AlertCircle, X } from "lucide-react";
 import { track } from "@vercel/analytics";
 import { BUDGETS, SERVICES_PARAM, parseServicesParam } from "@/lib/services";
 
-/* The Service Builder links here with ?services=A,B. Read it without an effect. */
+/* Service pages link here with ?services=A,B. Read it without an effect. */
 function subscribeToUrl(onChange: () => void) {
   window.addEventListener("popstate", onChange);
   return () => window.removeEventListener("popstate", onChange);
@@ -28,7 +28,7 @@ export default function ContactForm() {
   const [removedServices, setRemovedServices] = useState<string[]>([]);
   const services = parseServicesParam(servicesParam).filter((s) => !removedServices.includes(s));
 
-  /* Arriving via /#contact (e.g. from the Service Builder): the browser jumps
+  /* Arriving via /#contact (e.g. from a service page): the browser jumps
      before the sections above finish laying out, so re-align once they settle. */
   useEffect(() => {
     if (window.location.hash !== "#contact") return;
@@ -80,7 +80,6 @@ export default function ContactForm() {
       track("Enquiry Sent", {
         budget: formData.budget,
         services: services.length,
-        fromBuilder: services.length > 0,
       });
       setFormData({
         name: "",
@@ -89,7 +88,7 @@ export default function ContactForm() {
         message: "",
         website: "",
       });
-      // The builder selection has been sent; drop it from the form and the URL.
+      // The selected services have been sent; drop it from the form and the URL.
       setRemovedServices(parseServicesParam(servicesParam));
       const url = new URL(window.location.href);
       url.searchParams.delete(SERVICES_PARAM);
@@ -103,7 +102,7 @@ export default function ContactForm() {
   };
 
   return (
-    <section id="contact" className="relative py-24 px-6">
+    <section id="contact" className="relative py-24 px-6 overflow-x-clip">
       {/* Glow highlight */}
       <div
         className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-96 h-96 rounded-full pointer-events-none opacity-[0.04]"
@@ -184,11 +183,11 @@ export default function ContactForm() {
                       </div>
                     )}
 
-                    {/* Services picked in the Service Builder */}
+                    {/* Services passed in the link */}
                     {services.length > 0 && (
                       <div className="flex flex-col gap-2">
                         <span className="text-xs font-semibold text-zinc-400 uppercase tracking-wider">
-                          Your Project Stack
+                          Selected Services
                         </span>
                         <ul className="flex flex-wrap gap-2" aria-label="Selected services">
                           {services.map((service) => (

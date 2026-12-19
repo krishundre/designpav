@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { motion } from "framer-motion";
 import { Paintbrush, Code2, Sparkles, LayoutGrid } from "lucide-react";
 import SpotlightCard from "./reactbits/SpotlightCard";
@@ -12,6 +13,8 @@ const services = [
     description:
       "Stunning layouts that capture attention. We build tailored, conversion-focused user interfaces with dark mode capabilities and rich animations.",
     color: "#6D5EF8",
+    href: "/web-design",
+    linkText: "See our web design service",
   },
   {
     icon: Code2,
@@ -19,6 +22,8 @@ const services = [
     description:
       "High-performance Next.js, React, and Tailwind CSS development. Clean, type-safe code architectures optimized for speed, SEO, and scalability.",
     color: "#c1ef18",
+    href: "/web-development",
+    linkText: "See our web development service",
   },
   {
     icon: Sparkles,
@@ -26,6 +31,8 @@ const services = [
     description:
       "Memorable brand identities, logos, custom iconography, design systems, and visual guidelines that align your business with top-tier aesthetics.",
     color: "#8A7CFF",
+    href: "/branding",
+    linkText: "See our branding service",
   },
   {
     icon: LayoutGrid,
@@ -33,6 +40,8 @@ const services = [
     description:
       "User-friendly software dashboards and mobile app mockups. We streamline complex workflows into elegant, intuitive digital products.",
     color: "#A89FFF",
+    href: "/product-design",
+    linkText: "See our product design service",
   },
 ];
 
@@ -101,6 +110,12 @@ export default function Services() {
                   <div className="flex flex-col gap-2">
                     <h3 className="text-xl font-bold text-white tracking-tight">{service.title}</h3>
                     <p className="text-sm leading-relaxed text-zinc-400">{service.description}</p>
+                    <Link
+                      href={service.href}
+                      className="mt-2 self-start text-sm font-semibold text-white underline decoration-[#8A7CFF] underline-offset-4 hover:text-[#A89FFF] transition-colors"
+                    >
+                      {service.linkText}
+                    </Link>
                   </div>
                 </SpotlightCard>
               </motion.div>

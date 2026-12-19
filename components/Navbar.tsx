@@ -2,11 +2,14 @@
 
 import { useState, useEffect } from "react";
 import Image from "next/image";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { motion, AnimatePresence } from "framer-motion";
 import { Menu, X, ArrowRight } from "lucide-react";
 import ShinyText from "./reactbits/ShinyText";
 
 export default function Navbar() {
+  const pathname = usePathname();
   const [isOpen, setIsOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
 
@@ -23,18 +26,19 @@ export default function Navbar() {
   }, []);
 
   const navLinks = [
-    { name: "Services", href: "#services" },
-    { name: "Work", href: "#work" },
-    { name: "Process", href: "#process" },
-    { name: "Builder", href: "/burger-builder" },
-    { name: "Contact", href: "#contact" },
+    { name: "Services", href: "/#services" },
+    { name: "Work", href: "/#work" },
+    { name: "Process", href: "/#process" },
+    { name: "About", href: "/about" },
+    { name: "Contact", href: "/#contact" },
   ];
 
   const handleScrollTo = (e: React.MouseEvent<HTMLAnchorElement>, targetId: string) => {
-    if (!targetId.startsWith("#")) return; // real page link: let the browser navigate
-    e.preventDefault();
     setIsOpen(false);
-    const element = document.querySelector(targetId);
+    const hash = targetId.split("#")[1];
+    if (!hash || pathname !== "/") return; // another page: let the link navigate
+    e.preventDefault();
+    const element = document.getElementById(hash);
     if (element) {
       const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
       element.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" });
@@ -52,9 +56,9 @@ export default function Navbar() {
       >
         <div className="max-w-6xl mx-auto px-6 flex items-center justify-between">
           {/* Logo */}
-          <a
-            href="#"
-            onClick={(e) => handleScrollTo(e, "#main-content")}
+          <Link
+            href="/"
+            onClick={(e) => handleScrollTo(e, "/#main-content")}
             className="flex items-center gap-2.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#6D5EF8] rounded-lg"
           >
             <Image
@@ -67,32 +71,32 @@ export default function Navbar() {
             <span className="font-bold text-lg tracking-tight bg-gradient-to-r from-white to-zinc-400 bg-clip-text text-transparent">
               DesignPav
             </span>
-          </a>
+          </Link>
 
           {/* Desktop Nav Links */}
           <nav className="hidden md:flex items-center gap-8">
             {navLinks.map((link) => (
-              <a
+              <Link
                 key={link.name}
                 href={link.href}
                 onClick={(e) => handleScrollTo(e, link.href)}
                 className="text-sm text-zinc-400 hover:text-white transition-colors duration-200"
               >
                 {link.name}
-              </a>
+              </Link>
             ))}
           </nav>
 
           {/* Desktop CTA */}
           <div className="hidden md:flex items-center gap-4">
-            <a
-              href="#contact"
-              onClick={(e) => handleScrollTo(e, "#contact")}
+            <Link
+              href="/#contact"
+              onClick={(e) => handleScrollTo(e, "/#contact")}
               className="group relative inline-flex items-center gap-1.5 px-5 py-2 rounded-xl text-xs font-semibold uppercase tracking-wider text-white overflow-hidden bg-white/5 border border-white/10 hover:border-[#6D5EF8]/50 hover:bg-[#6D5EF8]/10 transition-all duration-300"
             >
               <ShinyText text="Start Project" speed={4} className="font-semibold uppercase tracking-wider" />
               <ArrowRight size={14} className="text-[#c1ef18] group-hover:translate-x-1 transition-transform" />
-            </a>
+            </Link>
           </div>
 
           {/* Mobile Menu Button */}
@@ -119,24 +123,24 @@ export default function Navbar() {
           >
             <nav className="flex flex-col gap-5">
               {navLinks.map((link) => (
-                <a
+                <Link
                   key={link.name}
                   href={link.href}
                   onClick={(e) => handleScrollTo(e, link.href)}
                   className="text-lg font-medium text-zinc-300 hover:text-white transition-colors"
                 >
                   {link.name}
-                </a>
+                </Link>
               ))}
             </nav>
-            <a
-              href="#contact"
-              onClick={(e) => handleScrollTo(e, "#contact")}
+            <Link
+              href="/#contact"
+              onClick={(e) => handleScrollTo(e, "/#contact")}
               className="w-full flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-gradient-to-r from-[#6D5EF8] to-[#8A7CFF] text-white font-medium hover:shadow-[0_0_20px_rgba(109,94,248,0.4)] transition-all"
             >
               Start Project
               <ArrowRight size={16} />
-            </a>
+            </Link>
           </motion.div>
         )}
       </AnimatePresence>

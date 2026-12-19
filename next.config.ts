@@ -1,7 +1,12 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  /* config options here */
+  async redirects() {
+    return [
+      // The Service Builder page was removed; keep old links working.
+      { source: "/burger-builder", destination: "/", permanent: true },
+    ];
+  },
 };
 
 export default nextConfig;
